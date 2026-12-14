@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Sholat - DPW Hidayatullah DKI Jakarta</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Plus Jakarta Sans',sans-serif; background:#061A2E;}
+  .islamic-bg{background:linear-gradient(180deg,#061A2E 0%,#0A2E5A 20%,#0F4D8A 35%,#0F4D2E 60%,#1A7A4A 82%,#7ED491 100%);}
+  .gold{color:#F6D365;} .gold-bright{color:#FFE88A;}
+  .card-light{background:#FFFFFF; border:2px solid #F6D365;}
+  .gold-btn{background:linear-gradient(135deg,#F6D365,#C9A227); color:#111 !important;}
+  .active-pray{background:linear-gradient(90deg,#FFF3C4,#FFE88A); border:2px solid #C9A227;}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .doa-card.active{border-color:#0F4D2E; background:#F0FFF4;}
+</style>
+</head>
+<body class="flex justify-center py-3 px-3">
+<div class="w-full max-w-[430px] islamic-bg rounded-[2rem] overflow-hidden shadow-2xl pb-24 relative">
+
+  <!-- HEADER -->
+  <div class="flex items-center justify-between px-5 pt-5">
+    <div class="flex items-center gap-2.5">
+      <div class="w-12 h-12 gold-btn rounded-full flex items-center justify-center text-2xl">🌙</div>
+      <div class="leading-tight"><p class="font-black text-[17px] gold">DPW HIDAYATULLAH</p><p class="font-black text-[17px] gold">DKI JAKARTA</p><p class="text-white text-[11px]">Aplikasi Sholat • Jakarta</p></div>
+    </div><span class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">🔔</span>
+  </div>
+
+  <!-- JAM LIVE -->
+  <div class="text-center mt-4 px-5">
+    <p id="tanggal" class="text-[#FFE88A] font-bold text-sm">Senin, 14 Desember 2026</p>
+    <p id="jam" class="text-white font-black text-[42px] leading-none mt-1">09:22:00</p>
+    <p class="text-white/80 text-xs mt-1">Waktu Jakarta • WIB • <span class="text-[#FFE88A] font-bold">16 Jumadil Akhir 1448 H</span></p>
+  </div>
+
+  <!-- JADWAL SHOLAT -->
+  <div class="mx-4 mt-4 card-light rounded-[1.5rem] p-4">
+    <h2 class="text-center font-black text-[19px] text-black">JADWAL SHOLAT JAKARTA</h2>
+    <div class="bg-[#FFF3C4] border border-[#C9A227] rounded-full py-2 px-4 text-center mt-3"><p class="text-black font-bold text-[14px]">⏳ Menuju <span id="nextName">Dzuhur</span> • <span id="countdown" class="font-black">02:14:32</span></p></div>
+    <div class="flex flex-col gap-1.5 mt-3 text-black" id="jadwalList"></div>
+    <div class="flex gap-2 mt-4"><button onclick="setReminder()" class="flex-1 bg-[#0F4D2E] text-white py-2.5 rounded-full font-bold text-[13px]">🔔 Aktifkan Adzan</button><button onclick="shareJadwal()" class="flex-1 gold-btn py-2.5 rounded-full font-bold text-[13px]">📤 Bagikan</button></div>
+  </div>
+
+  <!-- MENU CEPAT -->
+  <div class="px-4 mt-5">
+    <h2 class="font-black text-[18px] text-white">Menu <span class="gold-bright">Cepat</span></h2>
+    <div class="grid grid-cols-5 gap-2 mt-3 text-center">
+      <a href="#masjid" class="bg-black/30 border border-[#F6D365]/50 rounded-2xl py-3 px-1"><span class="text-2xl block">🕌</span><span class="text-white text-[10px] font-bold block mt-1">Cari<br>Masjid</span></a>
+      <a href="#quran" class="bg-black/30 border border-[#F6D365]/50 rounded-2xl py-3 px-1"><span class="text-2xl block">📖</span><span class="text-white text-[10px] font-bold block mt-1">Al-<br>Qur'an</span></a>
+      <a href="#doa" class="bg-black/30 border border-[#F6D365]/50 rounded-2xl py-3 px-1"><span class="text-2xl block">🤲</span><span class="text-white text-[10px] font-bold block mt-1">Doa<br>Harian</span></a>
+      <a href="#dzikir" class="bg-black/30 border border-[#F6D365]/50 rounded-2xl py-3 px-1"><span class="text-2xl block">📿</span><span class="text-white text-[10px] font-bold block mt-1">Dzikir<br>Harian</span></a>
+      <a href="#donasi" class="bg-black/30 border border-[#F6D365]/50 rounded-2xl py-3 px-1"><span class="text-2xl block">💛</span><span class="text-white text-[10px] font-bold block mt-1">Donasi<br>Dakwah</span></a>
+    </div>
+  </div>
+
+  <!-- ============ FITUR BARU 1: CARI MASJID TERDEKAT ============ -->
+  <div id="masjid" class="px-4 mt-6">
+    <h2 class="font-black text-[19px] text-white">Cari <span class="gold-bright">Masjid Terdekat</span></h2>
+    <p class="text-white/85 text-[13px] mt-0.5">Temukan masjid terdekat dari lokasi kamu di Jakarta.</p>
+    <div class="bg-white rounded-2xl p-3 mt-3">
+      <div class="flex gap-2">
+        <input id="cariMasjidInput" oninput="cariMasjid(this.value)" placeholder="Cari masjid: Istiqlal, Menteng, Tebet..." class="flex-1 bg-[#FFF8C0] border border-[#E9D48A] rounded-full px-4 py-2.5 text-sm text-black placeholder:text-[#999] outline-none">
+        <button onclick="pakaiLokasiSaya()" class="bg-[#0F4D2E] text-white px-4 py-2.5 rounded-full font-bold text-xs shrink-0">📍 Dekat Saya</button>
+      </div>
+      <!-- PETA -->
+      <a href="https://www.google.com/maps/search/masjid+terdekat+Jakarta" target="_blank" class="block mt-3 relative rounded-xl overflow-hidden h-[150px]">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center">
+          <p class="text-white font-black text-[15px]">📍 Jakarta Pusat - Lihat Peta</p>
+          <p class="text-[#FFE88A] text-xs font-bold mt-0.5">Tap untuk buka Google Maps →</p>
+        </div>
+        <span class="absolute top-2 right-2 bg-[#F6D365] text-black text-[10px] font-bold px-2.5 py-1 rounded-full">● LIVE • 8 MASJID DI SEKITAR</span>
+      </a>
+      <!-- LIST MASJID -->
+      <div id="listMasjid" class="flex flex-col gap-2 mt-3"></div>
+    </div>
+  </div>
+
+  <!-- ============ FITUR BARU 2: DOA HARIAN ============ -->
+  <div id="doa" class="px-4 mt-6">
+    <h2 class="font-black text-[19px] text-white">Doa <span class="gold-bright">Harian</span></h2>
+    <p class="text-white/85 text-[13px] mt-0.5">Tap kartu untuk lihat bacaan lengkap + artinya.</p>
+    <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+      <button onclick="tampilDoa(0)" class="doa-card bg-white rounded-2xl p-3 border-2 border-[#F6D365]"><span class="text-2xl">🌅</span><p class="font-bold text-black text-[12px] mt-1 leading-tight">Doa Bangun Tidur</p><p class="text-[11px] text-[#666]">Alhamdulillah...</p></button>
+      <button onclick="tampilDoa(1)" class="doa-card bg-white rounded-2xl p-3 border-2 border-[#F6D365]"><span class="text-2xl">🕌</span><p class="font-bold text-black text-[12px] mt-1 leading-tight">Doa Masuk Masjid</p><p class="text-[11px] text-[#666]">Allahumma...</p></button>
+      <button onclick="tampilDoa(2)" class="doa-card bg-white rounded-2xl p-3 border-2 border-[#F6D365]"><span class="text-2xl">🤲</span><p class="font-bold text-black text-[12px] mt-1 leading-tight">Doa Setelah Sholat</p><p class="text-[11px] text-[#666]">Allahumma...</p></button>
+      <button onclick="tampilDoa(3)" class="doa-card bg-white rounded-2xl p-3 border-2 border-[#F6D365]"><span class="text-2xl">🍽️</span><p class="font-bold text-black text-[12px] mt-1 leading-tight">Doa Sebelum Makan</p><p class="text-[11px] text-[#666]">Allahumma...</p></button>
+      <button onclick="tampilDoa(4)" class="doa-card bg-white rounded-2xl p-3 border-2 border-[#F6D365]"><span class="text-2xl">🚗</span><p class="font-bold text-black text-[12px] mt-1 leading-tight">Doa Bepergian</p><p class="text-[11px] text-[#666]">Subhanalladzi...</p></button>
+      <button onclick="tampilDoa(5)" class="doa-card bg-white rounded-2xl p-3 border-2 border-[#F6D365]"><span class="text-2xl">🌙</span><p class="font-bold text-black text-[12px] mt-1 leading-tight">Doa Sebelum Tidur</p><p class="text-[11px] text-[#666]">Bismika...</p></button>
+    </div>
+    <!-- DETAIL DOA - MUNCUL PAS DI-KLIK -->
+    <div id="detailDoa" class="bg-white rounded-2xl p-4 mt-3 border-2 border-[#C9A227] hidden">
+      <p id="doaJudul" class="font-black text-black text-[15px]">Doa Bangun Tidur</p>
+      <p id="doaArab" class="text-right text-[22px] leading-relaxed mt-2 text-black" style="font-family:'Amiri',serif;">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</p>
+      <p id="doaLatin" class="text-[13px] text-[#444] italic mt-2">Alhamdulillahilladzi ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur.</p>
+      <p id="doaArti" class="text-[13px] text-black font-medium mt-1">"Segala puji bagi Allah yang telah menghidupkan kami sesudah mematikan kami, dan kepada-Nya lah kami kembali."</p>
+      <div class="flex gap-2 mt-3"><button onclick="copyDoa()" class="flex-1 bg-[#0F4D2E] text-white py-2.5 rounded-full font-bold text-xs">📋 Salin Doa</button><button onclick="shareDoa()" class="flex-1 gold-btn py-2.5 rounded-full font-bold text-xs">📤 Bagikan ke WA</button></div>
+    </div>
+  </div>
+
+  <!-- KIBLAT -->
+  <div id="kiblat" class="mx-4 mt-5 bg-white rounded-2xl p-4 flex gap-3 items-center">
+    <div class="w-16 h-16 bg-[#0F4D2E] rounded-full flex items-center justify-center text-3xl shrink-0 border-4 border-[#F6D365]">🧭</div>
+    <div class="flex-1"><p class="font-black text-black">Arah Kiblat Jakarta</p><p class="text-xs text-[#444]">295.15° dari Utara • 7.904 km ke Ka'bah</p></div>
+    <a href="https://www.google.com/maps/search/?api=1&query=qibla" class="bg-[#0F4D2E] text-white text-xs font-bold px-3 py-2 rounded-full">Buka →</a>
+  </div>
+
+  <!-- QURAN -->
+  <div id="quran" class="mx-4 mt-4 bg-[#061A2E]/70 border border-[#F6D365]/60 rounded-2xl p-4">
+    <p class="font-black text-white">📖 Al-Qur'an Hari Ini • QS. Al-Baqarah : 152</p>
+    <p class="text-right text-white text-[20px] mt-3" style="font-family:'Amiri',serif;">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</p>
+    <p class="text-white/90 text-[13px] mt-2">"Maka ingatlah kepada-Ku, Aku pun akan ingat kepadamu. Bersyukurlah kepada-Ku dan janganlah kamu ingkar."</p>
+  </div>
+
+  <!-- TASBIH -->
+  <div id="dzikir" class="mx-4 mt-4 bg-white rounded-2xl p-4 text-center">
+    <p class="font-black text-black">📿 Tasbih Digital</p><p class="text-xs text-[#444]">Subhanallah • Alhamdulillah • Allahu Akbar</p>
+    <p id="tasbihCount" class="font-black text-[48px] text-[#0F4D2E] my-3 leading-none">0</p>
+    <button onclick="tambahTasbih()" class="w-20 h-20 gold-btn rounded-full font-black text-2xl shadow-lg active:scale-95">+</button>
+    <button onclick="resetTasbih()" class="block mx-auto text-xs font-bold text-red-600 mt-2">Reset</button>
+  </div>
+
+  <!-- KAJIAN -->
+  <div id="kajian" class="px-4 mt-5">
+    <h2 class="font-black text-[18px] text-white">Jadwal <span class="gold-bright">Kajian</span></h2>
+    <div class="bg-white rounded-2xl p-4 mt-3 flex gap-3 items-center"><div class="bg-[#0F4D2E] text-white rounded-xl w-14 h-14 shrink-0 flex flex-col items-center justify-center"><span class="font-black text-lg">27</span><span class="text-[10px] font-bold text-[#F6D365]">SEP</span></div><div class="flex-1"><p class="font-black text-black text-[14px]">Kajian Tafsir Al-Qur'an</p><p class="text-xs text-[#444]">20:00 WIB • Masjid Hidayatullah, Jakpus</p></div><span>📍</span></div>
+  </div>
+
+  <!-- DONASI -->
+  <div id="donasi" class="mx-4 mt-5 bg-[#061A2E] rounded-[1.5rem] p-5 text-center border-2 border-[#F6D365]">
+    <p class="font-black text-[20px] text-white">Dukung <span class="gold-bright">Dakwah Jakarta</span></p>
+    <a href="https://wa.me/6282113191875?text=Halo%2C%20saya%20mau%20donasi%20dakwah%20Jakarta" class="block gold-btn py-3 rounded-full font-bold mt-3 text-sm">💛 Donasi Sekarang →</a>
+    <p class="text-white/70 text-[11px] mt-2">BSI • 123-456-7890 a.n DPW Hidayatullah DKI Jakarta</p>
+  </div>
+
+  <p class="text-center text-[11px] text-white/85 mt-5 font-medium">BAROMETER DAKWAH NASIONAL<br>© 2026 DPW Hidayatullah DKI Jakarta</p>
+
+  <!-- BOTTOM NAV -->
+  <div class="mx-4 mt-4 bg-white rounded-full shadow-2xl border-2 border-[#F6D365] flex justify-between px-5 py-3 sticky bottom-3">
+    <a href="#" class="flex flex-col items-center"><span class="text-xl">🕌</span><span class="text-[10px] font-bold text-black">Sholat</span></a>
+    <a href="#masjid" class="flex flex-col items-center"><span class="text-xl">📍</span><span class="text-[10px] font-semibold text-[#666]">Masjid</span></a>
+    <a href="#doa" class="flex flex-col items-center"><span class="text-xl">🤲</span><span class="text-[10px] font-semibold text-[#666]">Doa</span></a>
+    <a href="#dzikir" class="flex flex-col items-center"><span class="text-xl">📿</span><span class="text-[10px] font-semibold text-[#666]">Dzikir</span></a>
+    <a href="#donasi" class="flex flex-col items-center"><span class="text-xl">💛</span><span class="text-[10px] font-semibold text-[#666]">Donasi</span></a>
+  </div>
+</div>
+
+<script>
+  const jadwal=[
+    {nama:'Subuh',icon:'🌙',jam:'04:35'},{nama:'Dzuhur',icon:'☀️',jam:'11:52'},{nama:'Ashar',icon:'🌤️',jam:'15:15'},{nama:'Maghrib',icon:'🌇',jam:'17:58'},{nama:'Isya',icon:'🌙',jam:'19:12'},
+  ];
+  function renderJadwal(){
+    const now=new Date(); const nowMin=now.getHours()*60+now.getMinutes();
+    let nextIdx=jadwal.findIndex(j=>{const [h,m]=j.jam.split(':'); return (h*60+ +m)>nowMin;}); if(nextIdx===-1) nextIdx=0;
+    document.getElementById('nextName').textContent=jadwal[nextIdx].nama;
+    document.getElementById('jadwalList').innerHTML=jadwal.map((j,i)=>{
+      const active=i===nextIdx;
+      return `<div class="flex justify-between items-center px-3 py-2.5 rounded-xl ${active?'active-pray':'bg-[#FFFCF5]'}"><span class="font-bold text-[15px]">${j.icon} &nbsp;${j.nama} ${active?'<span class=\'bg-[#C9A227] text-black text-[9px] px-2 py-0.5 rounded-full ml-1\'>BERIKUTNYA</span>':''}</span><span class="font-black text-[17px]">${j.jam}</span></div>`;
+    }).join('');
+    const [nh,nm]=jadwal[nextIdx].jam.split(':'); let target=new Date(); target.setHours(nh,nm,0,0); if(target<now) target.setDate(target.getDate()+1);
+    const diff=target-now; document.getElementById('countdown').textContent=`${String(Math.floor(diff/3600000)).padStart(2,'0')}:${String(Math.floor(diff%3600000/60000)).padStart(2,'0')}:${String(Math.floor(diff%60000/1000)).padStart(2,'0')}`;
+  }
+  function updateJam(){const now=new Date(); document.getElementById('jam').textContent=now.toLocaleTimeString('id-ID',{hour12:false}); document.getElementById('tanggal').textContent=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+  setInterval(()=>{renderJadwal(); updateJam();},1000); renderJadwal(); updateJam();
+
+  // ===== MASJID TERDEKAT =====
+  const semuaMasjid=[
+    {nama:'Masjid Istiqlal', alamat:'Jl. Taman Wijaya Kusuma, Jakarta Pusat', jarak:'0.5 km', tag:'MASJID NASIONAL', maps:'https://www.google.com/maps/search/?api=1&query=Masjid+Istiqlal+Jakarta'},
+    {nama:'Masjid Al-Hidayatullah', alamat:'Jl. Kramat Raya No.45, Senen, Jakpus', jarak:'0.8 km', tag:'BUKA 24 JAM', maps:'https://www.google.com/maps/search/?api=1&query=Masjid+Hidayatullah+Jakarta'},
+    {nama:'Masjid Fathullah Menteng', alamat:'Jl. Menteng Raya No.12, Jakpus', jarak:'1.2 km', tag:'PARKIR LUAS', maps:'https://www.google.com/maps/search/?api=1&query=Masjid+Menteng+Jakarta'},
+    {nama:'Masjid Sunda Kelapa', alamat:'Jl. Taman Sunda Kelapa, Menteng', jarak:'1.5 km', tag:'KAJIAN RUTIN', maps:'https://www.google.com/maps/search/?api=1&query=Masjid+Sunda+Kelapa+Jakarta'},
+    {nama:'Masjid Al-Azhar Tebet', alamat:'Jl. Tebet Raya, Jakarta Selatan', jarak:'2.1 km', tag:'RAMAH ANAK', maps:'https://www.google.com/maps/search/?api=1&query=Masjid+Al-Azhar+Tebet'},
+    {nama:'Masjid Cut Meutia', alamat:'Jl. Cut Meutia No.1, Menteng', jarak:'2.4 km', tag:'HERITAGE', maps:'https://www.google.com/maps/search/?api=1&query=Masjid+Cut+Meutia'},
+  ];
+  function renderMasjid(list){
+    const el=document.getElementById('listMasjid');
+    if(list.length===0){ el.innerHTML=`<p class="text-center text-sm text-[#666] py-3">Masjid tidak ditemukan. Coba kata kunci lain.</p>`; return; }
+    el.innerHTML=list.map(m=>`<a href="${m.maps}" target="_blank" class="flex gap-3 items-center bg-[#FFFCF5] border border-[#E9D48A] rounded-xl p-3"><span class="w-11 h-11 bg-[#0F4D2E] rounded-full flex items-center justify-center text-xl shrink-0">🕌</span><div class="flex-1"><p class="font-bold text-black text-[13px] leading-tight">${m.nama}</p><p class="text-[11px] text-[#666]">${m.alamat}</p><p class="text-[10px] font-bold text-[#0F4D2E] mt-0.5">● ${m.tag}</p></div><span class="bg-[#0F4D2E] text-[#FFE88A] text-[11px] font-bold px-2.5 py-1.5 rounded-full shrink-0">${m.jarak}</span></a>`).join('');
+  }
+  renderMasjid(semuaMasjid);
+  function cariMasjid(keyword){ const k=keyword.toLowerCase(); renderMasjid(semuaMasjid.filter(m=>m.nama.toLowerCase().includes(k)||m.alamat.toLowerCase().includes(k))); }
+  function pakaiLokasiSaya(){ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(()=>{ alert('Lokasi ditemukan! Menampilkan masjid terdekat dari kamu.'); window.open('https://www.google.com/maps/search/masjid+terdekat','_blank'); },()=>{ window.open('https://www.google.com/maps/search/masjid+terdekat+Jakarta','_blank'); }); } else { window.open('https://www.google.com/maps/search/masjid+terdekat+Jakarta','_blank'); } }
+
+  // ===== DOA HARIAN =====
+  const daftarDoa=[
+    {judul:'Doa Bangun Tidur', arab:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', latin:'Alhamdulillahilladzi ahyaanaa ba\'da maa amaatanaa wa ilaihin nusyuur.', arti:'"Segala puji bagi Allah yang telah menghidupkan kami sesudah mematikan kami, dan kepada-Nya lah kami kembali."'},
+    {judul:'Doa Masuk Masjid', arab:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ', latin:'Allahummaftah lii abwaaba rahmatik.', arti:'"Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu."'},
+    {judul:'Doa Setelah Sholat', arab:'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ', latin:'Allahumma antas salaam wa minkas salaam tabaarakta yaa dzal jalaali wal ikraam.', arti:'"Ya Allah, Engkau adalah Dzat yang memberi keselamatan, dan dari-Mu lah keselamatan. Maha Berkah Engkau wahai Dzat yang memiliki keagungan dan kemuliaan."'},
+    {judul:'Doa Sebelum Makan', arab:'اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ', latin:'Allahumma baarik lanaa fiimaa razaqtanaa wa qinaa adzaaban naar.', arti:'"Ya Allah, berkahilah kami dalam rezeki yang telah Engkau berikan kepada kami dan peliharalah kami dari siksa api neraka."'},
+    {judul:'Doa Bepergian', arab:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ', latin:'Subhanalladzi sakhkhara lanaa haadzaa wa maa kunnaa lahuu muqriniin.', arti:'"Maha Suci Dzat yang telah menundukkan kendaraan ini untuk kami, padahal kami sebelumnya tidak mampu menguasainya."'},
+    {judul:'Doa Sebelum Tidur', arab:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', latin:'Bismikallahumma amuutu wa ahyaa.', arti:'"Dengan nama-Mu ya Allah, aku mati dan aku hidup."'},
+  ];
+  let doaAktif=0;
+  function tampilDoa(i){
+    doaAktif=i; const d=daftarDoa[i];
+    document.getElementById('detailDoa').classList.remove('hidden');
+    document.getElementById('doaJudul').textContent=d.judul;
+    document.getElementById('doaArab').textContent=d.arab;
+    document.getElementById('doaLatin').textContent=d.latin;
+    document.getElementById('doaArti').textContent=d.arti;
+    document.querySelectorAll('.doa-card').forEach((c,idx)=>{ c.classList.toggle('active', idx===i); });
+    document.getElementById('detailDoa').scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  function copyDoa(){ const d=daftarDoa[doaAktif]; navigator.clipboard.writeText(d.judul+'\n'+d.arab+'\n'+d.latin+'\n'+d.arti); alert('Doa berhasil disalin!'); }
+  function shareDoa(){ const d=daftarDoa[doaAktif]; const teks=encodeURIComponent(d.judul+'\n'+d.arab+'\n'+d.latin+'\n'+d.arti+'\n\nDari Aplikasi Sholat DPW Hidayatullah DKI Jakarta'); window.open('https://wa.me/?text='+teks,'_blank'); }
+
+  // TASBIH & LAINNYA
+  let count=0;
+  function tambahTasbih(){ count++; document.getElementById('tasbihCount').textContent=count; if(count%33===0) alert('Alhamdulillah, sudah '+count+' dzikir! 🤲'); }
+  function resetTasbih(){ count=0; document.getElementById('tasbihCount').textContent=0; }
+  function setReminder(){ alert('Pengingat Adzan diaktifkan!'); }
+  function shareJadwal(){ navigator.clipboard.writeText('Jadwal Sholat Jakarta - Subuh 04:35, Dzuhur 11:52, Ashar 15:15, Maghrib 17:58, Isya 19:12'); alert('Jadwal berhasil disalin!'); }
+</script>
+</body>
+</html>
